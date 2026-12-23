@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">الخزنة</string>
+    <string name="placeholder_body">الهيكل جاهز. في انتظار طبقة التشفير والواجهة.</string>
+</resources>
