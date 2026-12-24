@@ -30,9 +30,9 @@ object EncryptedBackup {
     }
 
     fun import(file: ByteArray, backupPassword: CharArray): List<BackupEntry> {
-        require(file.size > 4 + 16 && String(file, 0, 4, Charsets.US_ASCII) == MAGIC) { "not a vault backup file" }
-        val salt = file.copyOfRange(4, 20)
-        val parts = String(file, 20, file.size - 20, Charsets.US_ASCII).split('|')
+        require(file.size > 3 + 16 && String(file, 0, 3, Charsets.US_ASCII) == MAGIC) { "not a vault backup file" }
+        val salt = file.copyOfRange(3, 19)
+        val parts = String(file, 19, file.size - 19, Charsets.US_ASCII).split('|')
         require(parts.size == 2) { "corrupted backup file" }
         val iv = VaultCrypto.unb64(parts[0])
         val ct = VaultCrypto.unb64(parts[1])
